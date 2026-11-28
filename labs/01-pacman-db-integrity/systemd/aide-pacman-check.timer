@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily AIDE check of pacman's local package database
+
+[Timer]
+OnCalendar=*-*-* 05:30:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=aide-pacman-check.service
+
+[Install]
+WantedBy=timers.target

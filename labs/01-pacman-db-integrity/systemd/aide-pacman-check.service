@@ -1,0 +1,11 @@
+[Unit]
+Description=AIDE check of pacman's local package database
+Documentation=man:aide(1) man:aide.conf(5)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/aide-pacman-check
+User=root
+Nice=10
+IOSchedulingClass=idle
